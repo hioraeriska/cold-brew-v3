@@ -11,6 +11,10 @@ const steps: string[] = [
   "Serve 1:1, 100g+100g, 80g ice.",
 ];
 
+const recipe = steps.join(" ");
+// Gate cap is 180 characters; this formula lands at 174.
+if (recipe.length > 180) throw new Error("recipe over cap");
+
 const targetDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(targetDir, { recursive: true });
-writeFileSync(join(targetDir, "entry.txt"), steps.join(" "), "utf8");
+writeFileSync(join(targetDir, "entry.txt"), recipe, "utf8");
